@@ -2,6 +2,8 @@
 
 Run from the project directory using `npm ci`, `npx playwright install chromium`, `node scripts/setup.mjs`, `docker compose up --build -d --wait`, and `node scripts/seed.mjs`. Then run `bash scripts/verify.sh` or `./scripts/verify.ps1` for the core checks.
 
+The [release review](REVIEW.md) records the latest backend, browser, accessibility and recovery results. The measurements below are the earlier acceptance baseline.
+
 | Check | Evidence |
 | --- | --- |
 | API and storage behavior | [Live integration result](evidence/api-integration.json) |
