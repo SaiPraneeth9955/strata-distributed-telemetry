@@ -1,0 +1,16 @@
+CONTAINER ID   NAME                           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+a8b2ec28f754   strata-processor-1             1.62%     46.41MiB / 230MiB     20.18%    72.9kB / 64.7kB   1.04MB / 0B       12
+0cccce7ca0e1   strata-graph-1                 0.00%     56.89MiB / 180MiB     31.61%    76.9kB / 111kB    7.68MB / 0B       11
+0040ad34615d   strata-web-1                   0.00%     15.47MiB / 90MiB      17.19%    1.53MB / 9.85MB   5.08MB / 8.19kB   17
+ffee83458393   strata-indexer-1               2.15%     57.83MiB / 220MiB     26.29%    420kB / 436kB     471kB / 0B        11
+ba46784e6422   strata-notification-worker-1   2.02%     51.69MiB / 160MiB     32.30%    13.8kB / 13.5kB   0B / 0B           11
+8b5ce77c1aaa   strata-api-1                   2.46%     216.3MiB / 360MiB     60.09%    3.51MB / 3.22MB   47.3MB / 0B       11
+eb7d3702d32f   strata-traces-1                0.06%     31.12MiB / 200MiB     15.56%    25.9kB / 15.3kB   17.5MB / 0B       11
+d57528ebc564   strata-elastic-1               0.63%     994.6MiB / 1.074GiB   90.42%    375kB / 43.8kB    364MB / 1.9MB     137
+57c617277559   strata-neo4j-1                 0.74%     651.3MiB / 950MiB     68.56%    105kB / 17.9kB    252MB / 61.5MB    105
+3922356e94b4   strata-kafka-1                 1.94%     406.4MiB / 1000MiB    40.64%    103kB / 111kB     49.9MB / 1.65MB   101
+5461f1d719d6   strata-n8n-1                   0.73%     392.9MiB / 700MiB     56.13%    12.5kB / 6.7kB    317MB / 58.4MB    19
+8701fc6380e4   strata-prometheus-1            0.00%     51.39MiB / 240MiB     21.41%    28.8kB / 19.2kB   127MB / 41kB      15
+bcde920f074a   strata-mysql-1                 5.39%     540.9MiB / 850MiB     63.64%    314kB / 953kB     207MB / 52.4MB    46
+4679a7cb2777   strata-redis-1                 3.68%     21.36MiB / 160MiB     13.35%    279kB / 565kB     42.1MB / 0B       6
+f9fcb213fbda   strata-mongo-1                 0.45%     335.8MiB / 650MiB     51.66%    1.15MB / 1.08MB   425MB / 9.58MB    70

@@ -1,0 +1,10 @@
+{"incident":"360ca364-a29e-49d2-834f-3e593d076d66","outbox":"outbox-26","deliveryCount":1,"traceId":"0588ea5f9ad39dc0268344639f4d28a9","traced":["telemetry.publish","telemetry.normalize","telemetry.persist.anomaly","outbox.publish","notification.workflow","notification.receipt"]}
+✔ Kafka restart recovers the committed workflow update and a replayed outbox send keeps one receipt (40476.15ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40555.2562

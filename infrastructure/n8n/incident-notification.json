@@ -1,0 +1,71 @@
+{
+  "id": "StrataNotify0001",
+  "name": "Strata incident notification",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "strata-notification",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "e1a10df7-ac2a-4520-ba3d-fff68a50c144",
+      "name": "Incident notification",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "c3efaea8-a78c-4b5d-983b-c19cd6698550"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:3000/api/notifications/deliver",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $json.headers.authorization ?? '' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ org: $json.body.org, id: $json.body.id, eventId: $json.body.eventId, channel: $json.body.severity === 'critical' ? 'escalation' : 'operations' }) }}",
+        "options": {
+          "timeout": 4000
+        }
+      },
+      "id": "e0b6fcb6-809f-4f80-87b4-330ebeae4350",
+      "name": "Route and deliver locally",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Incident notification": {
+      "main": [
+        [
+          {
+            "node": "Route and deliver locally",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  }
+}

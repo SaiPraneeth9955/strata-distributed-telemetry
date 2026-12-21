@@ -1,0 +1,15 @@
+NAME                           IMAGE                                                   COMMAND                  SERVICE               CREATED          STATUS                    PORTS
+strata-api-1                   strata-api                                              "docker-entrypoint.s…"   api                   41 seconds ago   Up 37 seconds (healthy)
+strata-elastic-1               docker.elastic.co/elasticsearch/elasticsearch:8.19.19   "/bin/tini -- /usr/l…"   elastic               41 seconds ago   Up 37 seconds (healthy)   9200/tcp, 9300/tcp
+strata-graph-1                 strata-graph                                            "docker-entrypoint.s…"   graph                 39 seconds ago   Up 36 seconds
+strata-indexer-1               strata-indexer                                          "docker-entrypoint.s…"   indexer               39 seconds ago   Up 14 seconds
+strata-kafka-1                 apache/kafka:4.1.2                                      "/__cacert_entrypoin…"   kafka                 11 minutes ago   Up 11 minutes (healthy)   9092/tcp
+strata-mongo-1                 mongo:8.0                                               "docker-entrypoint.s…"   mongo                 36 minutes ago   Up 36 minutes (healthy)   27017/tcp
+strata-mysql-1                 mysql:8.4                                               "docker-entrypoint.s…"   mysql                 36 minutes ago   Up 36 minutes (healthy)   3306/tcp, 33060/tcp
+strata-n8n-1                   n8nio/n8n:2.17.1                                        "/bin/sh -ec 'if [ !…"   n8n                   12 minutes ago   Up 8 minutes (healthy)    5678/tcp
+strata-neo4j-1                 neo4j:5.26-community                                    "tini -g -- /startup…"   neo4j                 10 minutes ago   Up 10 minutes (healthy)   7473-7474/tcp, 7687/tcp
+strata-notification-worker-1   strata-notification-worker                              "docker-entrypoint.s…"   notification-worker   39 seconds ago   Up 36 seconds
+strata-processor-1             strata-processor                                        "uvicorn main:app --…"   processor             39 seconds ago   Up 36 seconds (healthy)
+strata-prometheus-1            prom/prometheus:v3.5.0                                  "/bin/prometheus --c…"   prometheus            12 minutes ago   Up 12 minutes             127.0.0.1:9095->9090/tcp
+strata-redis-1                 redis:7.4-alpine                                        "docker-entrypoint.s…"   redis                 36 minutes ago   Up 36 minutes (healthy)   6379/tcp
+strata-web-1                   strata-web                                              "/docker-entrypoint.…"   web                   39 seconds ago   Up 37 seconds             127.0.0.1:8080->8080/tcp

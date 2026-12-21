@@ -1,0 +1,63 @@
+{
+  "org": "boreal",
+  "registry": 8,
+  "historyDocuments": 223088,
+  "cache": [
+    {
+      "vehicle": "BLR-001",
+      "expected": "aaac1714-93dc-4832-8988-400012761a1b",
+      "before": null,
+      "after": "aaac1714-93dc-4832-8988-400012761a1b"
+    },
+    {
+      "vehicle": "BLR-002",
+      "expected": "02ca4d78-b68c-422f-8ffd-d6c184760335",
+      "before": null,
+      "after": "02ca4d78-b68c-422f-8ffd-d6c184760335"
+    },
+    {
+      "vehicle": "BLR-003",
+      "expected": "e7925615-2ce2-4892-8bd6-4d1861bcc995",
+      "before": null,
+      "after": "e7925615-2ce2-4892-8bd6-4d1861bcc995"
+    },
+    {
+      "vehicle": "BLR-004",
+      "expected": "e2a38586-b824-4b2d-85f2-b9a13709e6b4",
+      "before": null,
+      "after": "e2a38586-b824-4b2d-85f2-b9a13709e6b4"
+    },
+    {
+      "vehicle": "BLR-005",
+      "expected": "e1a087e7-11f3-4919-89ad-388b03d0af36",
+      "before": null,
+      "after": "e1a087e7-11f3-4919-89ad-388b03d0af36"
+    },
+    {
+      "vehicle": "BLR-006",
+      "expected": "ca5d1f8c-772f-4a7d-8e61-58cf4068898f",
+      "before": null,
+      "after": "ca5d1f8c-772f-4a7d-8e61-58cf4068898f"
+    },
+    {
+      "vehicle": "BLR-007",
+      "expected": "b2cbda26-bcb6-4190-8de6-c298bd65db82",
+      "before": null,
+      "after": "b2cbda26-bcb6-4190-8de6-c298bd65db82"
+    },
+    {
+      "vehicle": "BLR-008",
+      "expected": "360a331f-f798-4909-8d32-8411b3158ec5",
+      "before": null,
+      "after": "360a331f-f798-4909-8d32-8411b3158ec5"
+    }
+  ],
+  "search": {
+    "checked": 0,
+    "differences": []
+  },
+  "graph": {
+    "checked": 8,
+    "missing": []
+  }
+}

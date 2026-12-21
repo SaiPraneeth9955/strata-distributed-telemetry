@@ -1,0 +1,1 @@
+{"graph":{"charger":{"name":"Bulk Storage charging bus","kind":"USES_CHARGING_BUS","affected":["AMR-002","AMR-007","AMR-012","AMR-017","AMR-022","AMR-027","AMR-032"]},"matchingVehicles":["AMR-012","AMR-007"],"separate":[]}}

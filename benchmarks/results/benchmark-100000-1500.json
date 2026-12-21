@@ -1,0 +1,127 @@
+{
+  "run": "03bfced3-f671-4f68-928f-bd55e3b60ffc",
+  "workload": "Local synthetic normal telemetry, historical timestamps",
+  "count": 100000,
+  "rate": 1500,
+  "concurrency": 4,
+  "batchSize": 80,
+  "accepted": 100000,
+  "processed": 100000,
+  "throttleResponses": 30,
+  "acceptedPerSecond": 1500.7,
+  "drainedPerSecond": 1403.6,
+  "acceptedMs": 66634,
+  "drainedMs": 71246,
+  "drainAfterLastAckMs": 4612,
+  "requestLatencyMs": {
+    "p50": 16.3,
+    "p95": 26,
+    "p99": 1161.4
+  },
+  "maxRawLag": 704,
+  "maxBusinessLag": 1300,
+  "samples": [
+    {
+      "ms": 2582,
+      "raw": 0,
+      "business": 0,
+      "processed": 3744
+    },
+    {
+      "ms": 6672,
+      "raw": 16,
+      "business": 64,
+      "processed": 9925
+    },
+    {
+      "ms": 10768,
+      "raw": 704,
+      "business": 1300,
+      "processed": 15824
+    },
+    {
+      "ms": 14870,
+      "raw": 96,
+      "business": 0,
+      "processed": 22160
+    },
+    {
+      "ms": 18948,
+      "raw": 32,
+      "business": 60,
+      "processed": 28318
+    },
+    {
+      "ms": 23032,
+      "raw": 48,
+      "business": 64,
+      "processed": 34418
+    },
+    {
+      "ms": 27121,
+      "raw": 48,
+      "business": 0,
+      "processed": 40528
+    },
+    {
+      "ms": 31200,
+      "raw": 0,
+      "business": 128,
+      "processed": 46701
+    },
+    {
+      "ms": 35294,
+      "raw": 16,
+      "business": 142,
+      "processed": 52880
+    },
+    {
+      "ms": 39389,
+      "raw": 96,
+      "business": 28,
+      "processed": 57744
+    },
+    {
+      "ms": 43491,
+      "raw": 448,
+      "business": 640,
+      "processed": 64870
+    },
+    {
+      "ms": 47568,
+      "raw": 32,
+      "business": 1199,
+      "processed": 71264
+    },
+    {
+      "ms": 51597,
+      "raw": 32,
+      "business": 0,
+      "processed": 77280
+    },
+    {
+      "ms": 55686,
+      "raw": 32,
+      "business": 64,
+      "processed": 83488
+    },
+    {
+      "ms": 59778,
+      "raw": 48,
+      "business": 116,
+      "processed": 89568
+    },
+    {
+      "ms": 63869,
+      "raw": 48,
+      "business": 54,
+      "processed": 95651
+    },
+    {
+      "ms": 67967,
+      "raw": 0,
+      "business": 78,
+      "processed": 100000
+    }
+  ]
+}

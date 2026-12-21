@@ -1,0 +1,119 @@
+services:
+  api:
+    environment: &trace-env
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${STRATA_OTLP_TRACES_ENDPOINT:-}
+      OTEL_TRACES_SAMPLER: parentbased_traceidratio
+      OTEL_TRACES_SAMPLER_ARG: ${STRATA_TRACE_SAMPLE:-0.02}
+  processor:
+    environment: *trace-env
+  traces:
+    image: otel/opentelemetry-collector:0.128.0
+    profiles: [observability, full]
+    volumes: ["./infrastructure/observability/traces.yaml:/etc/otelcol/config.yaml:ro"]
+    mem_limit: 200m
+  elastic:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.19
+    profiles: [search, full]
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      node.store.allow_mmap: "false"
+      ES_JAVA_OPTS: "-Xms384m -Xmx384m"
+    volumes: [elastic:/usr/share/elasticsearch/data]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=2s"]
+      interval: 8s
+      timeout: 5s
+      retries: 30
+    mem_limit: 1100m
+  indexer:
+    build: {context: ., dockerfile: apps/projection-worker/Dockerfile}
+    profiles: [search, full]
+    environment:
+      <<: *trace-env
+      PROJECTION: search
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    depends_on:
+      elastic: {condition: service_healthy}
+      api: {condition: service_healthy}
+    restart: on-failure
+    mem_limit: 220m
+  neo4j:
+    image: neo4j:5.26-community
+    profiles: [graph, full]
+    environment:
+      NEO4J_AUTH: none
+      NEO4J_server_memory_heap_initial__size: 192m
+      NEO4J_server_memory_heap_max__size: 320m
+      NEO4J_server_memory_pagecache_size: 192m
+    volumes: [neo4j:/data]
+    healthcheck:
+      test: ["CMD", "cypher-shell", "RETURN 1"]
+      interval: 12s
+      timeout: 8s
+      retries: 24
+    mem_limit: 950m
+  graph:
+    build: {context: ., dockerfile: apps/projection-worker/Dockerfile}
+    profiles: [graph, full]
+    environment:
+      PROJECTION: graph
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    depends_on:
+      neo4j: {condition: service_healthy}
+      api: {condition: service_healthy}
+    restart: on-failure
+    mem_limit: 180m
+  n8n:
+    image: n8nio/n8n:2.17.1
+    profiles: [automation, full]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        if [ ! -e /home/node/.n8n/strata-workflow-installed ]; then
+          n8n import:workflow --input=/workflows/incident-notification.json
+          n8n publish:workflow --id=StrataNotify0001
+          touch /home/node/.n8n/strata-workflow-installed
+        fi
+        exec n8n start
+    environment:
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      N8N_ENCRYPTION_KEY: ${WORKFLOW_TOKEN}
+      EXECUTIONS_DATA_SAVE_ON_ERROR: none
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      N8N_RUNNERS_ENABLED: "true"
+    volumes:
+      - n8n:/home/node/.n8n
+      - ./infrastructure/n8n:/workflows:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5678/healthz/readiness').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 24
+    mem_limit: 700m
+  notification-worker:
+    build: {context: ., dockerfile: apps/projection-worker/Dockerfile}
+    profiles: [automation, full]
+    environment:
+      <<: *trace-env
+      PROJECTION: notification
+      WORKFLOW_TOKEN: ${WORKFLOW_TOKEN}
+    depends_on:
+      n8n: {condition: service_healthy}
+      api: {condition: service_healthy}
+    restart: on-failure
+    mem_limit: 160m
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [observability, full]
+    volumes: ["./infrastructure/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2d"]
+    ports: ["127.0.0.1:${STRATA_METRICS_PORT:-9095}:9090"]
+    depends_on: [api]
+    mem_limit: 240m
+volumes:
+  elastic:
+  neo4j:
+  n8n:

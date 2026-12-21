@@ -1,0 +1,79 @@
+{
+  "run": "ffe04367-de1e-4735-b385-c708a36ac917",
+  "workload": "Local synthetic normal telemetry, historical timestamps",
+  "count": 50000,
+  "rate": 1800,
+  "concurrency": 4,
+  "batchSize": 80,
+  "accepted": 50000,
+  "processed": 50000,
+  "throttleResponses": 28,
+  "acceptedPerSecond": 1773.8,
+  "drainedPerSecond": 1255.1,
+  "acceptedMs": 28188,
+  "drainedMs": 39839,
+  "drainAfterLastAckMs": 11650,
+  "requestLatencyMs": {
+    "p50": 15.1,
+    "p95": 609,
+    "p99": 1252.4
+  },
+  "maxRawLag": 80,
+  "maxBusinessLag": 3943,
+  "samples": [
+    {
+      "ms": 2580,
+      "raw": 0,
+      "business": 0,
+      "processed": 4544
+    },
+    {
+      "ms": 6686,
+      "raw": 0,
+      "business": 140,
+      "processed": 11840
+    },
+    {
+      "ms": 12025,
+      "raw": 80,
+      "business": 128,
+      "processed": 21568
+    },
+    {
+      "ms": 16114,
+      "raw": 80,
+      "business": 192,
+      "processed": 28864
+    },
+    {
+      "ms": 20213,
+      "raw": 48,
+      "business": 0,
+      "processed": 34400
+    },
+    {
+      "ms": 24312,
+      "raw": 0,
+      "business": 223,
+      "processed": 39632
+    },
+    {
+      "ms": 28405,
+      "raw": 48,
+      "business": 3943,
+      "processed": 46133
+    },
+    {
+      "ms": 32499,
+      "raw": 0,
+      "business": 2437,
+      "processed": 49546
+    },
+    {
+      "ms": 36589,
+      "raw": 0,
+      "business": 132,
+      "processed": 50000
+    }
+  ]
+}

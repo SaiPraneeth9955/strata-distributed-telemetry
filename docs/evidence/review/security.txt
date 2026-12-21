@@ -1,0 +1,11 @@
+✔ administrator accounts are tenant-bound and every access change revokes sessions (3075.5017ms)
+✔ concurrent refresh admits one token rotation and logout revokes the access session (165.3294ms)
+✔ heartbeat snapshots and replay stay tenant scoped and replay leaves the incident unchanged (242.0497ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3565.3174

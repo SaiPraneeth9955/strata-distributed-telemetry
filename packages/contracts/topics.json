@@ -1,0 +1,7 @@
+{
+  "raw": "telemetry.raw.v1",
+  "processed": "telemetry.processed.v1",
+  "dlq": "telemetry.dlq.v1",
+  "incidentCreated": "incident.created.v1",
+  "incidentUpdated": "incident.updated.v1"
+}

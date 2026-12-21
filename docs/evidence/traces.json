@@ -1,0 +1,68 @@
+{
+  "successful": {
+    "correlationId": "8175e4f9-65d9-4790-8020-bc4b6ee027e5",
+    "sourceId": "bc1921cc-c897-449a-9e4c-c3bac1a7b7c8",
+    "incidentId": "015e8b37-1f53-45c5-96c3-3fb7916221ae",
+    "stages": {
+      "observed": "2026-12-20T16:54:37.332Z",
+      "ingested": "2026-12-20T16:54:37.332Z",
+      "processed": "2026-12-20T16:54:37.480Z",
+      "incidentCreated": "2026-12-20T16:54:37.494Z",
+      "searchIndexed": "2026-12-20T16:54:37.483Z",
+      "delivered": [
+        {
+          "time": "2026-12-20T16:54:36.217Z",
+          "route": "escalation",
+          "eventId": "outbox-19"
+        }
+      ]
+    },
+    "processingAfterIngestionMs": 148,
+    "incidentAfterProcessingMs": 14,
+    "chronologyWarnings": [
+      {
+        "eventId": "outbox-19",
+        "receiptMillisecondsBeforeCreation": 1277
+      }
+    ]
+  },
+  "retried": {
+    "correlationId": "ba5cb32b-dbae-4322-8589-fabf49a737f9",
+    "sourceId": "0a9c5d3b-75ef-4625-820b-65d921ed2a77",
+    "incidentId": "a4136af1-2fc3-493b-ab85-d0e6f1417dd0",
+    "stages": {
+      "observed": "2026-12-20T16:22:07.737Z",
+      "ingested": "2026-12-20T16:22:09.152Z",
+      "processed": "2026-12-20T16:22:12.249Z",
+      "incidentCreated": "2026-12-20T16:22:13.587Z",
+      "searchIndexed": "2026-12-20T16:44:43.178Z",
+      "delivered": [
+        {
+          "time": "2026-12-20T16:33:05.863Z",
+          "route": "operations",
+          "eventId": "outbox-3"
+        },
+        {
+          "time": "2026-12-20T16:36:09.858Z",
+          "route": "escalation",
+          "eventId": "outbox-12"
+        }
+      ]
+    },
+    "processingAfterIngestionMs": 3097,
+    "incidentAfterProcessingMs": 1338,
+    "chronologyWarnings": [],
+    "retry": {
+      "passed": true,
+      "observedRetry": true,
+      "incidentId": "a4136af1-2fc3-493b-ab85-d0e6f1417dd0",
+      "receipt": {
+        "channel": "escalation",
+        "delivered": "2026-12-20T16:36:09.858Z",
+        "delivery_key": "outbox-12"
+      },
+      "before": 1,
+      "after": 2
+    }
+  }
+}

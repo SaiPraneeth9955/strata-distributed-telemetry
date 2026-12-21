@@ -1,0 +1,20 @@
+
+Running 15 tests using 1 worker
+
+  ok  1 tests\browser\review.spec.mjs:30:3 › reviews Operations overview on desktop and mobile (3.0s)
+  ok  2 tests\browser\review.spec.mjs:30:3 › reviews Fleet explorer on desktop and mobile (1.2s)
+  ok  3 tests\browser\review.spec.mjs:30:3 › reviews Incident workspace on desktop and mobile (1.2s)
+  ok  4 tests\browser\review.spec.mjs:30:3 › reviews Dependency explorer on desktop and mobile (1.2s)
+  ok  5 tests\browser\review.spec.mjs:30:3 › reviews Event explorer on desktop and mobile (1.2s)
+  ok  6 tests\browser\review.spec.mjs:30:3 › reviews System health on desktop and mobile (1.1s)
+  ok  7 tests\browser\review.spec.mjs:30:3 › reviews Simulation controls on desktop and mobile (1.3s)
+  ok  8 tests\browser\review.spec.mjs:30:3 › reviews User administration on desktop and mobile (1.3s)
+  ok  9 tests\browser\review.spec.mjs:41:1 › reviews historical investigation and a controlled search error (3.3s)
+  ok 10 tests\browser\review.spec.mjs:58:1 › administrator creates and disables an account in the console (1.4s)
+  ok 11 tests\browser\workspace.spec.mjs:23:1 › operator overview, keyboard command search and fleet inspection (3.6s)
+  ok 12 tests\browser\workspace.spec.mjs:44:1 › seeded incident renders stable historical evidence and operable playback (2.0s)
+  ok 13 tests\browser\workspace.spec.mjs:62:1 › viewer cannot send simulations from the console (726ms)
+  ok 14 tests\browser\workspace.spec.mjs:67:1 › 3D canvas and map fallback share the fleet context (2.1s)
+  ok 15 tests\browser\workspace.spec.mjs:77:1 › unavailable WebGL returns to the accessible facility map (1.1s)
+
+  15 passed (28.1s)

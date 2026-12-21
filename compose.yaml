@@ -1,0 +1,110 @@
+name: strata
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: strata
+      MYSQL_USER: strata
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Run scripts/setup.mjs}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run scripts/setup.mjs}
+    command: ["--innodb-buffer-pool-size=128M", "--max-connections=60", "--default-time-zone=+00:00"]
+    volumes:
+      - mysql:/var/lib/mysql
+      - ./infrastructure/mysql/001_initial.sql:/docker-entrypoint-initdb.d/001_initial.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u strata -Nse 'SELECT COUNT(*) FROM strata.organizations'"]
+      interval: 4s
+      timeout: 4s
+      retries: 40
+    mem_limit: 850m
+  mongo:
+    image: mongo:8.0
+    command: ["--wiredTigerCacheSizeGB", "0.25"]
+    volumes: [mongo:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 8s
+      timeout: 5s
+      retries: 20
+    mem_limit: 650m
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--maxmemory", "96mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 8
+    mem_limit: 160m
+  kafka:
+    image: apache/kafka:4.1.2
+    environment:
+      CLUSTER_ID: "JHLzLYFmQYaIdg6fpoBcZA"
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+    volumes: [kafka:/var/lib/kafka/data]
+    healthcheck:
+      test: ["CMD-SHELL", "KAFKA_HEAP_OPTS='-Xms32m -Xmx96m' /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 12
+    mem_limit: 1000m
+  api:
+    build: {context: ., dockerfile: apps/api/Dockerfile}
+    environment:
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Run scripts/setup.mjs}
+      INGEST_TOKEN: ${INGEST_TOKEN:?Run scripts/setup.mjs}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Run scripts/setup.mjs}
+      WORKFLOW_TOKEN: ${WORKFLOW_TOKEN:?Run scripts/setup.mjs}
+      HEARTBEAT_TIMEOUT_MS: ${HEARTBEAT_TIMEOUT_MS:-900000}
+      HEARTBEAT_INTERVAL_MS: ${HEARTBEAT_INTERVAL_MS:-15000}
+      AUTH_LOGIN_PER_MINUTE: ${STRATA_AUTH_LOGIN_LIMIT:-30}
+      ELASTIC_URL: http://elastic:9200
+      GRAPH_URL: http://graph:8090
+      KAFKAJS_NO_PARTITIONER_WARNING: "1"
+    depends_on:
+      mysql: {condition: service_healthy}
+      mongo: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    mem_limit: 360m
+  processor:
+    build: {context: ., dockerfile: apps/telemetry-processor/Dockerfile}
+    depends_on:
+      api: {condition: service_healthy}
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+    mem_limit: 230m
+  web:
+    build: {context: ., dockerfile: apps/web/Dockerfile}
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:${STRATA_PORT:-8080}:8080"]
+    mem_limit: 90m
+volumes:
+  mysql:
+  mongo:
+  kafka:

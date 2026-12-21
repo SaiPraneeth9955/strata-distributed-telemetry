@@ -1,0 +1,297 @@
+{
+  "mysqlPlan": [
+    {
+      "id": 1,
+      "select_type": "SIMPLE",
+      "table": "incidents",
+      "partitions": null,
+      "type": "ref",
+      "possible_keys": "PRIMARY,org,org_2,org_3,org_4,org_5",
+      "key": "org_2",
+      "key_len": "99",
+      "ref": "const,const",
+      "rows": 5,
+      "filtered": 100,
+      "Extra": "Using where; Backward index scan"
+    }
+  ],
+  "mongoPlan": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "strata.telemetry",
+      "parsedQuery": {
+        "$and": [
+          {
+            "org": {
+              "$eq": "atlas"
+            }
+          },
+          {
+            "vehicle": {
+              "$eq": "AMR-002"
+            }
+          },
+          {
+            "observedAt": {
+              "$gte": "2026-12-19T16:51:10.056Z"
+            }
+          }
+        ]
+      },
+      "indexFilterSet": false,
+      "queryHash": "E0BE0257",
+      "planCacheShapeHash": "E0BE0257",
+      "planCacheKey": "1DE1E9D6",
+      "optimizationTimeMillis": 3,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "prunedSimilarIndexes": false,
+      "winningPlan": {
+        "isCached": false,
+        "stage": "LIMIT",
+        "limitAmount": 50,
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "org": 1,
+              "vehicle": 1,
+              "observedAt": -1,
+              "sequence": -1,
+              "eventId": -1
+            },
+            "indexName": "org_1_vehicle_1_observedAt_-1_sequence_-1_eventId_-1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "org": [],
+              "vehicle": [],
+              "observedAt": [],
+              "sequence": [],
+              "eventId": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "org": [
+                "[\"atlas\", \"atlas\"]"
+              ],
+              "vehicle": [
+                "[\"AMR-002\", \"AMR-002\"]"
+              ],
+              "observedAt": [
+                "({}, \"2026-12-19T16:51:10.056Z\"]"
+              ],
+              "sequence": [
+                "[MaxKey, MinKey]"
+              ],
+              "eventId": [
+                "[MaxKey, MinKey]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": [
+        {
+          "isCached": false,
+          "stage": "SORT",
+          "sortPattern": {
+            "observedAt": -1,
+            "sequence": -1,
+            "eventId": -1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 50,
+          "type": "simple",
+          "inputStage": {
+            "stage": "FETCH",
+            "filter": {
+              "$and": [
+                {
+                  "observedAt": {
+                    "$gte": "2026-12-19T16:51:10.056Z"
+                  }
+                },
+                {
+                  "vehicle": {
+                    "$eq": "AMR-002"
+                  }
+                }
+              ]
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "org": 1,
+                "ingestedAt": -1
+              },
+              "indexName": "org_1_ingestedAt_-1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "org": [],
+                "ingestedAt": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "org": [
+                  "[\"atlas\", \"atlas\"]"
+                ],
+                "ingestedAt": [
+                  "[MaxKey, MinKey]"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 24,
+      "executionTimeMillis": 3,
+      "totalKeysExamined": 24,
+      "totalDocsExamined": 24,
+      "executionStages": {
+        "isCached": false,
+        "stage": "LIMIT",
+        "nReturned": 24,
+        "executionTimeMillisEstimate": 0,
+        "works": 26,
+        "advanced": 24,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "limitAmount": 50,
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 24,
+          "executionTimeMillisEstimate": 0,
+          "works": 26,
+          "advanced": 24,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 24,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 24,
+            "executionTimeMillisEstimate": 0,
+            "works": 25,
+            "advanced": 24,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "org": 1,
+              "vehicle": 1,
+              "observedAt": -1,
+              "sequence": -1,
+              "eventId": -1
+            },
+            "indexName": "org_1_vehicle_1_observedAt_-1_sequence_-1_eventId_-1",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "org": [],
+              "vehicle": [],
+              "observedAt": [],
+              "sequence": [],
+              "eventId": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "org": [
+                "[\"atlas\", \"atlas\"]"
+              ],
+              "vehicle": [
+                "[\"AMR-002\", \"AMR-002\"]"
+              ],
+              "observedAt": [
+                "({}, \"2026-12-19T16:51:10.056Z\"]"
+              ],
+              "sequence": [
+                "[MaxKey, MinKey]"
+              ],
+              "eventId": [
+                "[MaxKey, MinKey]"
+              ]
+            },
+            "keysExamined": 24,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "queryShapeHash": "EB36835ED45684AAF340812831AE8D22F0D1A8CB18ABADD283FE016B66EC5F50",
+    "command": {
+      "find": "telemetry",
+      "filter": {
+        "org": "atlas",
+        "vehicle": "AMR-002",
+        "observedAt": {
+          "$gte": "2026-12-19T16:51:10.056Z"
+        }
+      },
+      "sort": {
+        "observedAt": -1,
+        "sequence": -1,
+        "eventId": -1
+      },
+      "limit": 50,
+      "$db": "strata"
+    },
+    "serverInfo": {
+      "host": "f9fcb213fbda",
+      "port": 27017,
+      "version": "8.0.40",
+      "gitVersion": "64a02417d09c0fed482bc8ac72ac57125884961e"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "ok": 1
+  },
+  "latestReadingComparisonMs": {
+    "samplesPerPath": 150,
+    "cache": {
+      "p50": 0.17,
+      "p95": 0.304,
+      "p99": 0.476
+    },
+    "durable": {
+      "p50": 0.517,
+      "p95": 0.854,
+      "p99": 1.088
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"result":"passed","checks":["Redis fallback during stop","Redis latest-state reconstruction after restart","Kafka-to-Python incompatible-payload DLQ","processor restart with durable history"],"vehicle":"AMR-002","retainedEventId":"395039b1-1d4b-4011-8038-667cb55dac46","deadLetterBefore":0,"deadLetterAfter":1}

@@ -1,0 +1,11 @@
+{"index":"strata-events-review-86a6ec1a","tenDayOldEventId":"86a6ec1a-11de-45ab-ab42-6bbfcc12c8e6","first":{"org":"boreal","index":"strata-events-review-86a6ec1a","historyScanned":1,"outboxScanned":0,"created":1},"repeatCreated":0}
+✔ Elasticsearch backfills ten-day-old MongoDB data without Kafka and deduplicates a repeated rebuild (2490.6894ms)
+✔ Neo4j restores a missing synthetic relationship from the SQL registry (3211.7405ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5784.8979

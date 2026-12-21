@@ -1,0 +1,83 @@
+{
+  "workload": "labeled synthetic threshold evaluation",
+  "truePositive": 9,
+  "falsePositive": 1,
+  "falseNegative": 5,
+  "precision": 0.9,
+  "recall": 0.6428571428571429,
+  "meanDetectedDelaySeconds": 1.0,
+  "cases": [
+    {
+      "scenario": "nominal motor",
+      "kind": "thermal",
+      "truePositive": 0,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "delaySeconds": null,
+      "frames": 5
+    },
+    {
+      "scenario": "sustained thermal fault",
+      "kind": "thermal",
+      "truePositive": 3,
+      "falsePositive": 0,
+      "falseNegative": 1,
+      "delaySeconds": 2.0,
+      "frames": 5
+    },
+    {
+      "scenario": "brief motor spike",
+      "kind": "thermal",
+      "truePositive": 0,
+      "falsePositive": 1,
+      "falseNegative": 0,
+      "delaySeconds": null,
+      "frames": 5
+    },
+    {
+      "scenario": "reserve degradation",
+      "kind": "battery",
+      "truePositive": 2,
+      "falsePositive": 0,
+      "falseNegative": 1,
+      "delaySeconds": 2.0,
+      "frames": 5
+    },
+    {
+      "scenario": "healthy battery",
+      "kind": "battery",
+      "truePositive": 0,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "delaySeconds": null,
+      "frames": 5
+    },
+    {
+      "scenario": "controller link loss",
+      "kind": "link",
+      "truePositive": 2,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "delaySeconds": 0.0,
+      "frames": 5
+    },
+    {
+      "scenario": "controller deterioration",
+      "kind": "component",
+      "truePositive": 2,
+      "falsePositive": 0,
+      "falseNegative": 0,
+      "delaySeconds": 0.0,
+      "frames": 5
+    },
+    {
+      "scenario": "below thermal threshold",
+      "kind": "thermal",
+      "truePositive": 0,
+      "falsePositive": 0,
+      "falseNegative": 3,
+      "delaySeconds": null,
+      "frames": 5
+    }
+  ]
+}
